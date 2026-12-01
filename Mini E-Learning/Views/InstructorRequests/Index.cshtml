@@ -1,0 +1,60 @@
+﻿@model IEnumerable<Mini_E_Learning.Models.Instructor_Request>
+
+@{
+    ViewBag.Title = "Administrare cereri instructori";
+}
+
+<h2>Cereri pentru rolul de Instructor</h2>
+<br />
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Nu există nicio cerere înregistrată momentan.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Utilizator (Email)</th>
+                <th>Motivație</th>
+                <th>Data cererii</th>
+                <th>Acțiuni / Decizie</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var req in Model)
+            {
+                <tr>
+                    <td>@(req.User?.Email ?? req.UserId)</td>
+                    <td>@req.Content</td>
+                    <td>@req.Date.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>
+                        @if (req.Status == "In asteptare")
+                        {
+                            <div class="d-flex gap-2">
+                                <form method="post" asp-action="Approve" asp-controller="InstructorRequests" asp-route-id="@req.Id">
+                                    <button type="submit" class="btn btn-success btn-sm">Aprobă</button>
+                                </form>
+
+                                <form method="post" asp-action="Reject" asp-controller="InstructorRequests" asp-route-id="@req.Id">
+                                    <button type="submit" class="btn btn-danger btn-sm">Respinge</button>
+                                </form>
+                            </div>
+                        }
+                        else if (req.Status == "Aprobata")
+                        {
+                            <span class="badge bg-success">Aprobat</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Respins</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
