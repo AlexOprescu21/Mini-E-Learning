@@ -1,0 +1,79 @@
+﻿@model Mini_E_Learning.Models.Instructor_Request
+
+@{
+    ViewBag.Title = "Devino instructor";
+}
+
+<h2>Cerere pentru rolul de Instructor</h2>
+<br />
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-success p-3 rounded-3 text-center mb-4">
+        @ViewBag.Message
+    </div>
+}
+else if (ViewBag.pendingRequest == true)
+{
+    <div class="alert alert-warning p-3 rounded-3 text-center mb-4">
+        Ai deja o cerere in asteptare
+    </div>
+}
+else
+{
+    <div class="card p-4 mb-4">
+        <h4>Completează cererea</h4>
+        <form method="post" asp-action="New" asp-controller="InstructorRequests">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Content" class="form-label">Motivația cererii</label>
+                <textarea asp-for="Content" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Content" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Trimite cererea</button>
+        </form>
+    </div>
+}
+
+@if (ViewBag.requests != null && ((List<Mini_E_Learning.Models.Instructor_Request>)ViewBag.requests).Any())
+{
+    <h4 class="mt-4">Istoricul cererilor</h4>
+    <table class="table table-bordered mt-2">
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Continut</th>
+                <th>Stare</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var req in ViewBag.requests)
+            {
+                <tr>
+                    <td>@req.Date.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@req.Content</td>
+                    <td>
+                        @if (req.Status == "In asteptare")
+                        {
+                            <span class="badge bg-warning text-dark">@req.Status</span>
+                        }
+                        else if (req.Status == "Aprobata")
+                        {
+                            <span class="badge bg-success">@req.Status</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">@req.Status</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
