@@ -26,6 +26,8 @@ namespace Mini_E_Learning.Models
 
         public string? InstructorId { get; set; }
         public virtual IdentityUser? Instructor { get; set; }
+
+        [Required(ErrorMessage = "Categoria este obligatorie")]
         public int? CategoryId { get; set; }
         public virtual Category Category { get; set; } = null!;
 

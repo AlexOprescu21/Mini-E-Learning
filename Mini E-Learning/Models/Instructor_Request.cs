@@ -9,9 +9,9 @@ namespace Mini_E_Learning.Models
 
         public string Status { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Motivația cererii este obligatorie")]
-        [MinLength(10, ErrorMessage = "Motivația trebuie să aibă cel puțin 10 caractere")]
-        [StringLength(500, ErrorMessage = "Motivația nu poate depăși 500 de caractere")]
+        [Required(ErrorMessage = "Motivatia cererii este obligatorie")]
+        [MinLength(10, ErrorMessage = "Motivatia trebuie sa aiba cel putin 10 caractere")]
+        [StringLength(500, ErrorMessage = "Motivatia nu poate depasi 500 de caractere")]
         public string Content {  get; set; } = string.Empty;
 
         public DateTime Date {  get; set; }

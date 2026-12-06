@@ -1,4 +1,7 @@
-﻿<!DOCTYPE html>
+﻿@using Mini_E_Learning.Data
+@inject ApplicationDbContext DbContext
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -22,6 +25,36 @@
             {
                 <li class="nav-item">
                     <a class="nav-link text-dark" asp-controller="InstructorRequests" asp-action="Index">Cereri instructori</a>
+                </li>
+            }
+            @if (User.IsInRole("Admin"))
+            {
+                <li class="nav-item">
+                    <a class="nav-link text-dark" asp-area="" asp-controller="Categories" asp-action="Index">
+                        Gestionare categorii
+                    </a>
+                </li>
+            }
+            else
+            {
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-dark" href="#" id="categoriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Categorii
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+                        @foreach (var cat in DbContext.Categories.OrderBy(c => c.Name).ToList())
+                        {
+                            <li>
+                                <a class="dropdown-item"
+                                   asp-area=""
+                                   asp-controller="Courses"
+                                   asp-action="Index"
+                                   asp-route-categoryId="@cat.Id">
+                                    @cat.Name
+                                </a>
+                            </li>
+                        }
+                    </ul>
                 </li>
             }
             <div class="container-fluid">
