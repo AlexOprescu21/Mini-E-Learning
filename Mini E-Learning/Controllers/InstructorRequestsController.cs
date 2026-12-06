@@ -27,7 +27,7 @@ namespace Mini_E_Learning.Controllers
 
         [Authorize(Roles = "Student")]
         [HttpGet]
-        public async Task<IActionResult> MyRequest(int id)
+        public async Task<IActionResult> MyRequest()
         {
             var userId = _userManager.GetUserId(User);
             var user = await _userManager.FindByIdAsync(userId!);
@@ -112,8 +112,12 @@ namespace Mini_E_Learning.Controllers
         public async Task<IActionResult> Approve(int id)
         {
             var request = await _db.Instructor_Requests.FindAsync(id);
+            if (request is null)
+            {
+                return NotFound();
+            }
 
-            if(request.Status == "In asteptare")
+            if (request.Status == "In asteptare")
             {
                 var user = await _userManager.FindByIdAsync(request.UserId);
                 if(user != null)
@@ -132,7 +136,12 @@ namespace Mini_E_Learning.Controllers
         {
             var request = await _db.Instructor_Requests.FindAsync(id);
 
-            if(request.Status == "In asteptare")
+            if (request is null)
+            {
+                return NotFound();
+            }
+
+            if (request.Status == "In asteptare")
             {
                 var user = await _userManager.FindByIdAsync(request.UserId);
                 if(user is not null)
