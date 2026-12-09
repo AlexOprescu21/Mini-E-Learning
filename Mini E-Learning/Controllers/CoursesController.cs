@@ -39,7 +39,7 @@ public class CoursesController : Controller
             .Include (c =>c.Category)
             .Include(c=>c.Instructor)
             .Include(c => c.Reviews)
-            .Where(c=>c.Status=="Aprobat" || c.InstructorId == currentUserId || isAdmin)
+            .Where(c=>c.Status=="Aprobat")
             .OrderBy(c=>c.Title)
             .ToListAsync();
         ViewBag.Courses = courses;
@@ -54,18 +54,23 @@ public class CoursesController : Controller
     [HttpGet]
     public async Task<IActionResult> Show(int id)
     {
+        var currentUserId = _userManager.GetUserId(User);
         Course? cs = await db.Courses
-                            .Include(e => e.Category)
+                            .Include(c => c.Category)
                             .Include(c => c.Instructor)
                             .Include(c => c.Reviews)
                                 .ThenInclude(c => c.User) 
                             .Where(c => c.Id == id)
                             .FirstOrDefaultAsync();
-
         if (cs is null)
         {
             return NotFound();
         }
+        if (cs.Status != "Aprobat" && cs.InstructorId != currentUserId && !User.IsInRole("Admin"))
+        {
+            return Forbid();
+        }
+
         ViewBag.UserCurent = _userManager.GetUserId(User);
         return View(cs);
     }
@@ -127,7 +132,7 @@ public class CoursesController : Controller
             await db.SaveChangesAsync();
             TempData["message"] = "Cursul a fost adăugat";
             TempData["messageType"] = "alert-success";
-            return RedirectToAction("Index", "Courses");
+            return RedirectToAction("MyCourses", "Courses");
         }
         else
         {
@@ -207,7 +212,7 @@ public class CoursesController : Controller
             await db.SaveChangesAsync();
             TempData["message"] = "Cursul a fost modificat";
             TempData["messageType"] = "alert-success";
-            return RedirectToAction("Index");
+            return RedirectToAction("MyCourses");
         }
         else
         {
@@ -292,5 +297,28 @@ public class CoursesController : Controller
         TempData["message"] = "Cursul a fost respins!";
         TempData["messageType"] = "alert-danger";
         return RedirectToAction("PendingCourses");
+    }
+    [HttpGet]
+    [Authorize(Roles = "Instructor,Admin")]
+    public async Task<IActionResult> MyCourses()
+    {
+        var currentUserId = _userManager.GetUserId(User);
+
+        var myCourses = await db.Courses
+            .Include(c => c.Category)
+            .Include(c => c.Instructor)
+            .Include(c => c.Reviews)
+            .Where(c => c.InstructorId == currentUserId)
+            .OrderBy(c => c.Title)
+            .ToListAsync();
+
+        if (TempData.ContainsKey("message"))
+        {
+            ViewBag.Message = TempData["message"];
+            ViewBag.Alert = TempData["messageType"];
+        }
+
+        ViewBag.UserCurent = currentUserId;
+        return View(myCourses);
     }
 }
