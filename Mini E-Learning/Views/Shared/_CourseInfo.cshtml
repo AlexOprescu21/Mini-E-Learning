@@ -1,0 +1,31 @@
+﻿@model Mini_E_Learning.Models.Course
+
+<div class="card-body">
+    <h3 class="card-title alert-success py-3 rounded-2">@Model.Title</h3>
+    <div class="card-text mb-3">@Model.Description</div>
+
+    @if (!string.IsNullOrEmpty(Model.Image_Url))
+    {
+        if (Model.Image_Url.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase) || Model.Image_Url.EndsWith(".mov", StringComparison.OrdinalIgnoreCase))
+        {
+            <video width="550" height="300" controls class="mb-3">
+                <source src="@Model.Image_Url" type="@(Model.Image_Url.EndsWith(".mov", StringComparison.OrdinalIgnoreCase) ? "video/quicktime" : "video/mp4")">
+                Browserul nu poate reda acest videoclip.
+            </video>
+        }
+        else
+        {
+            <img src="@Model.Image_Url" alt="Imaginea cursului" class="mb-3" style="width: 100%; height: 450px; object-fit: cover;" />
+        }
+    }
+    <div class="d-flex justify-content-between flex-row mt-5">
+        <div><i class="bi bi-globe"></i> @Model.Category?.Name</div>
+        <div><i class="bi bi-star"></i> Rating: @Model.AverageRating/5</div>
+        <div><i class="bi bi-bar-chart"></i> Nivel: @Model.Level</div>
+        <div><i class="bi bi-person"></i> @Model.Instructor?.UserName</div>
+        @if (Model.InstructorId != null && Model.InstructorId == (string?)ViewBag.UserCurent)
+        {
+            <div><i class="bi bi-info-circle"></i> Status: @Model.Status</div>
+        }
+    </div>
+</div>

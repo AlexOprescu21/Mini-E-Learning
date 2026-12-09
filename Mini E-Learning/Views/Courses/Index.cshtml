@@ -1,0 +1,26 @@
+﻿@{
+    ViewBag.Title = "Cursuri";
+}
+
+<h2 class="text-center">Cursuri</h2>
+<br />
+
+@if (ViewBag.Message != null)
+{
+    <h2 class="alert @ViewBag.Alert p-3 rounded-3 text-center mb-5">@ViewBag.Message</h2>
+}
+<br />
+
+@foreach (Mini_E_Learning.Models.Course cs in ViewBag.Courses)
+{
+    <div class="card">
+
+        <partial name="_CourseInfo" model="cs" />
+
+        <a class="btn btn-success" asp-controller="Courses" asp-action="Show" asp-route-id="@cs.Id">Afișare Curs</a>
+
+    </div>
+
+    <br />
+    <br />
+}

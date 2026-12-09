@@ -257,9 +257,6 @@ namespace Mini_E_Learning.Data.Migrations
                     b.Property<int>("Available_Seats")
                         .HasColumnType("int");
 
-                    b.Property<float>("AverageRating")
-                        .HasColumnType("real");
-
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
