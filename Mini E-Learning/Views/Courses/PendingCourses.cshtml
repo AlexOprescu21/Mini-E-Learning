@@ -1,0 +1,61 @@
+﻿@model IEnumerable<Mini_E_Learning.Models.Course>
+
+@{
+    ViewBag.Title = "Aprobare cursuri";
+}
+
+<h2 class="text-center mt-5">Aprobare cursuri</h2>
+
+<br />
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert @ViewBag.Alert p-3 rounded-3 text-center mb-5">
+        @ViewBag.Message
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">
+        Momentan nu există cursuri în așteptare.
+    </div>
+}
+else
+{
+    @foreach (var course in Model)
+    {
+        <div class="card mb-4">
+
+            <partial name="_CourseInfo" model="course" />
+
+            <div class="card-body pt-0">
+                <a class="btn btn-outline-secondary btn-sm mb-3" asp-controller="Courses" asp-action="Show" asp-route-id="@course.Id">
+                    Vezi detalii curs
+                </a>
+
+                <hr />
+
+                <form method="post" asp-controller="Courses" asp-action="Approve" asp-route-id="@course.Id">
+                    <div class="form-group">
+                        <label asp-for="@course.AdminFeed_Back" class="form-label">Feedback administrator</label>
+                        <br />
+                        <textarea asp-for="@course.AdminFeed_Back" name="AdminFeed_Back" class="form-control" rows="3"></textarea>
+                        <br />
+                    </div>
+
+                    <div class="d-flex flex-row justify-content-between">
+                        <button class="btn btn-success" type="submit" asp-controller="Courses" asp-action="Approve" asp-route-id="@course.Id">
+                            Aprobă cursul
+                        </button>
+
+                        <button class="btn btn-danger" type="submit" asp-controller="Courses" asp-action="Reject" asp-route-id="@course.Id">
+                            Respinge cursul
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    }
+}

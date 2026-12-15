@@ -1,0 +1,75 @@
+﻿@model Mini_E_Learning.Models.Course
+
+@{
+    ViewBag.Title = "Editare curs";
+}
+
+<h2 class="text-center mt-5">Editare CURS</h2>
+
+<br />
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 offset-3">
+
+            <form method="post" asp-action="Edit" asp-controller="Courses" asp-route-id="@Model.Id">
+
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <div class="form-group">
+                    <label asp-for="Title" class="form-label">Titlul cursului</label>
+                    <br />
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                    <br /><br />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Description" class="form-label">Descrierea cursului</label>
+                    <br />
+                    <textarea asp-for="Description" class="form-control"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                    <br /><br />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Image_Url" class="form-label">ImageUrl</label>
+                    <br />
+                    <input asp-for="Image_Url" class="form-control" />
+                    <span asp-validation-for="Image_Url" class="text-danger"></span>
+                    <br /><br />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Available_Seats" class="form-label">Numar de locuri</label>
+                    <br />
+                    <input asp-for="Available_Seats" class="form-control" />
+                    <span asp-validation-for="Available_Seats" class="text-danger"></span>
+                    <br /><br />
+                </div>
+                <div class="form-group">
+                    <label asp-for="Level" class="form-label">Nivel</label>
+                    <br />
+                    <input asp-for="Level" class="form-control" />
+                    <span asp-validation-for="Level" class="text-danger"></span>
+                    <br /><br />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CategoryId" class="form-label">Selectați categoria</label>
+                    <br />
+                    <select asp-for="CategoryId" asp-items="Model.Categ" class="form-select">
+                        <option value="">Selectați categoria</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                    <br />
+                </div>
+
+                <button class="btn btn-sm btn-success" type="submit">Modifică cursul</button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+

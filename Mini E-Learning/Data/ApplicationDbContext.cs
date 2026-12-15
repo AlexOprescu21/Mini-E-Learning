@@ -14,6 +14,7 @@ namespace Mini_E_Learning.Data
         public DbSet<Lesson> Lessons{ get; set; }
         public DbSet<Review>Reviews { get; set; }
         public DbSet<WishListItem> WishListItems { get; set; }
+        public DbSet<LessonMedia> LessonMedias { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
            

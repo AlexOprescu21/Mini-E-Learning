@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Mini_E_Learning.Models.Course>
+
+@{
+    ViewBag.Title = "Cursurile mele";
+}
+
+<h2 class="text-center mt-5">Cursurile mele</h2>
+
+<br />
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert @ViewBag.Alert p-3 rounded-3 text-center mb-5">
+        @ViewBag.Message
+    </div>
+}
+
+<div class="d-flex justify-content-center mb-4">
+    <a class="btn btn-outline-success" asp-controller="Courses" asp-action="New">Adaugă un curs nou</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">
+        Nu ai adăugat încă niciun curs.
+    </div>
+}
+else
+{
+    @foreach (var course in Model)
+    {
+        <div class="card mb-4">
+
+            <partial name="_CourseInfo" model="course" />
+
+            @if (!string.IsNullOrEmpty(course.AdminFeed_Back))
+            {
+                <div class="card-body pt-0">
+                    <div class="alert alert-warning mb-0" role="alert">
+                        <strong>Feedback de la Administrator:</strong> @course.AdminFeed_Back
+                    </div>
+                </div>
+            }
+
+            <div class="card-body pt-0 d-flex flex-row justify-content-between">
+                <a class="btn btn-success" asp-controller="Courses" asp-action="Show" asp-route-id="@course.Id">Afișare curs</a>
+                <a class="btn btn-success" asp-controller="Lessons" asp-action="New" asp-route-courseId="@course.Id">Adauga Lectii</a>
+                <a class="btn btn-warning" asp-controller="Courses" asp-action="Edit" asp-route-id="@course.Id">Editează curs</a>
+            </div>
+
+        </div>
+    }
+}
