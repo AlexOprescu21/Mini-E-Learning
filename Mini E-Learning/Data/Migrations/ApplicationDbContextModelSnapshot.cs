@@ -381,18 +381,10 @@ namespace Mini_E_Learning.Data.Migrations
                     b.Property<int>("CourseId")
                         .HasColumnType("int");
 
-                    b.Property<string>("ImageUrl")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<int>("OrderNumber")
                         .HasColumnType("int");
 
                     b.Property<string>("Title")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("VideoUrl")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -401,6 +393,32 @@ namespace Mini_E_Learning.Data.Migrations
                     b.HasIndex("CourseId");
 
                     b.ToTable("Lessons");
+                });
+
+            modelBuilder.Entity("Mini_E_Learning.Models.LessonMedia", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("FileUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("LessonId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("MediaType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LessonId");
+
+                    b.ToTable("LessonMedias");
                 });
 
             modelBuilder.Entity("Mini_E_Learning.Models.Review", b =>
@@ -569,6 +587,17 @@ namespace Mini_E_Learning.Data.Migrations
                     b.Navigation("Course");
                 });
 
+            modelBuilder.Entity("Mini_E_Learning.Models.LessonMedia", b =>
+                {
+                    b.HasOne("Mini_E_Learning.Models.Lesson", "Lesson")
+                        .WithMany("MediaFiles")
+                        .HasForeignKey("LessonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Lesson");
+                });
+
             modelBuilder.Entity("Mini_E_Learning.Models.Review", b =>
                 {
                     b.HasOne("Mini_E_Learning.Models.Course", "Course")
@@ -621,6 +650,11 @@ namespace Mini_E_Learning.Data.Migrations
                     b.Navigation("Reviews");
 
                     b.Navigation("WishListItems");
+                });
+
+            modelBuilder.Entity("Mini_E_Learning.Models.Lesson", b =>
+                {
+                    b.Navigation("MediaFiles");
                 });
 #pragma warning restore 612, 618
         }

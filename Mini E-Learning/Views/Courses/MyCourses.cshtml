@@ -44,6 +44,7 @@ else
 
             <div class="card-body pt-0 d-flex flex-row justify-content-between">
                 <a class="btn btn-success" asp-controller="Courses" asp-action="Show" asp-route-id="@course.Id">Afișare curs</a>
+                <a class="btn btn-success" asp-controller="Lessons" asp-action="New" asp-route-courseId="@course.Id">Adauga Lectii</a>
                 <a class="btn btn-warning" asp-controller="Courses" asp-action="Edit" asp-route-id="@course.Id">Editează curs</a>
             </div>
 

@@ -20,15 +20,20 @@
     <hr />
 
     <div class="d-flex flex-row justify-content-between p-3">
+        @if (Model.InstructorId == ViewBag.UserCurent || User.IsInRole("Admin"))
+        {
+            <a class="btn btn-success" asp-controller="Courses" asp-action="Edit" asp-route-id="@Model.Id">Editează cursul</a>
 
-        <a class="btn btn-success" asp-controller="Courses" asp-action="Edit" asp-route-id="@Model.Id">Editează cursul</a>
 
-        <form method="post" asp-controller="Courses" asp-action="Delete" asp-route-id="@Model.Id">
+            <a class="btn btn-success" asp-controller="Lessons" asp-action="New" asp-route-courseId="@Model.Id">Adauga Lectii</a>
 
-            <button class="btn btn-danger" type="submit">Șterge cursul</button>
 
-        </form>
+            <form method="post" asp-controller="Courses" asp-action="Delete" asp-route-id="@Model.Id">
+                
+                <button class="btn btn-danger" type="submit">Șterge cursul</button>
 
+            </form>
+        }
     </div>
 
 </div>

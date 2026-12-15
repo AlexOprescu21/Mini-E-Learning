@@ -177,7 +177,7 @@ public class CoursesController : Controller
             cs.Categ = await GetAllCategories();
 
             return View(cs);
-        }
+            }
         else
         {
             TempData["message"] = "Nu aveti dreptul de a modifica un curs care nu va apartine";
