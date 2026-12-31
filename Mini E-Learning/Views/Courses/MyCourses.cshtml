@@ -46,6 +46,11 @@ else
                 <a class="btn btn-success" asp-controller="Courses" asp-action="Show" asp-route-id="@course.Id">Afișare curs</a>
                 <a class="btn btn-success" asp-controller="Lessons" asp-action="New" asp-route-courseId="@course.Id">Adauga Lectii</a>
                 <a class="btn btn-warning" asp-controller="Courses" asp-action="Edit" asp-route-id="@course.Id">Editează curs</a>
+                <form method="post" asp-controller="Courses" asp-action="Delete" asp-route-id="@course.Id">
+
+                    <button class="btn btn-danger" type="submit">Șterge cursul</button>
+
+                </form>
             </div>
 
         </div>

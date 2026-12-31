@@ -35,13 +35,25 @@ public class CoursesController : Controller
     {
         var currentUserId = _userManager.GetUserId(User);
         var isAdmin = User.IsInRole("Admin");
-        var courses= await db.Courses
-            .Include (c =>c.Category)
-            .Include(c=>c.Instructor)
-            .Include(c => c.Reviews)
-            .Where(c=>c.Status=="Aprobat")
-            .OrderBy(c=>c.Title)
-            .ToListAsync();
+        List<Course> courses;
+        if (isAdmin) { 
+            courses = await db.Courses
+                 .Include(c => c.Category)
+                 .Include(c => c.Instructor)
+                 .Include(c => c.Reviews)
+                 .OrderBy(c => c.Title)
+                 .ToListAsync();
+         }
+        else
+        {
+            courses = await db.Courses
+                 .Include(c => c.Category)
+                 .Include(c => c.Instructor)
+                 .Include(c => c.Reviews)
+                 .Where(c => c.Status == "Aprobat")
+                 .OrderBy(c => c.Title)
+                 .ToListAsync();
+        }
         ViewBag.Courses = courses;
         if(TempData.ContainsKey("message"))
         {
@@ -230,7 +242,14 @@ public class CoursesController : Controller
         {
             return NotFound();
         }
-        if (cs.InstructorId == _userManager.GetUserId(User) || User.IsInRole("Admin"))
+        if (cs.InstructorId == _userManager.GetUserId(User))
+        {
+            db.Courses.Remove(cs);
+            await db.SaveChangesAsync();
+            TempData["message"] = "Cursul a fost șters";
+            return RedirectToAction("MyCourses");
+        }
+        else if (User.IsInRole("Admin"))
         {
             db.Courses.Remove(cs);
             await db.SaveChangesAsync();
@@ -241,7 +260,7 @@ public class CoursesController : Controller
         {
             TempData["message"] = "Nu aveti dreptul de a sterge un curs care nu va apartine";
             TempData["messageType"] = "alert-danger";
-            return RedirectToAction("Index");
+            return RedirectToAction("NyCourses");
         }
     }
 

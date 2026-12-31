@@ -239,7 +239,7 @@ namespace Mini_E_Learning.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Categories");
+                    b.ToTable("Categories", (string)null);
                 });
 
             modelBuilder.Entity("Mini_E_Learning.Models.Course", b =>
@@ -289,7 +289,7 @@ namespace Mini_E_Learning.Data.Migrations
 
                     b.HasIndex("InstructorId");
 
-                    b.ToTable("Courses");
+                    b.ToTable("Courses", (string)null);
                 });
 
             modelBuilder.Entity("Mini_E_Learning.Models.Enrollment", b =>
@@ -307,7 +307,7 @@ namespace Mini_E_Learning.Data.Migrations
 
                     b.HasIndex("CourseId");
 
-                    b.ToTable("Enrollments");
+                    b.ToTable("Enrollments", (string)null);
                 });
 
             modelBuilder.Entity("Mini_E_Learning.Models.FAQ", b =>
@@ -333,7 +333,7 @@ namespace Mini_E_Learning.Data.Migrations
 
                     b.HasIndex("CourseId");
 
-                    b.ToTable("FAQS");
+                    b.ToTable("FAQS", (string)null);
                 });
 
             modelBuilder.Entity("Mini_E_Learning.Models.Instructor_Request", b =>
@@ -363,7 +363,7 @@ namespace Mini_E_Learning.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Instructor_Requests");
+                    b.ToTable("Instructor_Requests", (string)null);
                 });
 
             modelBuilder.Entity("Mini_E_Learning.Models.Lesson", b =>
@@ -392,7 +392,7 @@ namespace Mini_E_Learning.Data.Migrations
 
                     b.HasIndex("CourseId");
 
-                    b.ToTable("Lessons");
+                    b.ToTable("Lessons", (string)null);
                 });
 
             modelBuilder.Entity("Mini_E_Learning.Models.LessonMedia", b =>
@@ -418,7 +418,7 @@ namespace Mini_E_Learning.Data.Migrations
 
                     b.HasIndex("LessonId");
 
-                    b.ToTable("LessonMedias");
+                    b.ToTable("LessonMedias", (string)null);
                 });
 
             modelBuilder.Entity("Mini_E_Learning.Models.Review", b =>
@@ -448,7 +448,7 @@ namespace Mini_E_Learning.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Reviews");
+                    b.ToTable("Reviews", (string)null);
                 });
 
             modelBuilder.Entity("Mini_E_Learning.Models.WishListItem", b =>
@@ -466,7 +466,7 @@ namespace Mini_E_Learning.Data.Migrations
 
                     b.HasIndex("CourseId");
 
-                    b.ToTable("WishListItems");
+                    b.ToTable("WishListItems", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
