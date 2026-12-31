@@ -6,6 +6,13 @@
 
 
 <br />
+
+@if (ViewBag.Message != null)
+{
+    <h2 class="alert @ViewBag.Alert p-3 rounded-3 text-center mb-5">@ViewBag.Message</h2>
+}
+
+
 @if (Model.InstructorId == ViewBag.UserCurent && !string.IsNullOrEmpty(Model.AdminFeed_Back))
 {
     <div class="alert alert-warning mt-3" role="alert">
@@ -32,6 +39,16 @@
                 
                 <button class="btn btn-danger" type="submit">Șterge cursul</button>
 
+            </form>
+        }
+        @if (ViewBag.isEnrolled == true)
+        {
+            <span class="badge bg-success">Esti inscris!</span>
+        }
+        else if (User.Identity?.IsAuthenticated != true || User.IsInRole("Student"))
+        {
+            <form method="post" asp-controller="Enrollments" asp-action="New" asp-route-courseId="@Model.Id">
+                <button class="btn btn-primary" type="submit">Inscrie-te!</button>
             </form>
         }
     </div>
