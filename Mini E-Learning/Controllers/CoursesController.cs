@@ -82,8 +82,15 @@ public class CoursesController : Controller
         {
             return Forbid();
         }
+        if (TempData.ContainsKey("message"))
+        {
+            ViewBag.Message = TempData["message"];
+            ViewBag.Alert = TempData["messageType"];
+        }
 
         ViewBag.UserCurent = _userManager.GetUserId(User);
+        ViewBag.isEnrolled = await db.Enrollments.AnyAsync(e => e.UserId == currentUserId && e.CourseId == id);
+
         return View(cs);
     }
     [HttpGet]
