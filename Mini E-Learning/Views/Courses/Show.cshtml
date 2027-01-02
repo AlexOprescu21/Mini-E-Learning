@@ -50,6 +50,18 @@
             <form method="post" asp-controller="Enrollments" asp-action="New" asp-route-courseId="@Model.Id">
                 <button class="btn btn-primary" type="submit">Inscrie-te!</button>
             </form>
+
+            if(ViewBag.inWishList == true)
+            {
+                <span class="badge bg-success">Cursul este in Wishlist</span>
+            }
+            else
+            {
+                <form method="post" asp-controller="WishListItems" asp-action="New" asp-route-courseId="@Model.Id">
+                    <button class="btn btn-primary" type="submit">Adauga in Wishlist</button>
+                </form>
+            }
+
         }
     </div>
 

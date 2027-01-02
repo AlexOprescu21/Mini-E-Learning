@@ -73,12 +73,52 @@ namespace Mini_E_Learning.Controllers
 
             course.Available_Seats--;
 
+            var wishItem = await _db.WishListItems.FindAsync(userId, courseId);
+
+            if(wishItem != null)
+            {
+                _db.WishListItems.Remove(wishItem);
+            }
+
             await _db.SaveChangesAsync();
 
             TempData["message"] = "Te-ai inscris cu succes!";
             TempData["messageType"] = "alert-success";
 
             return RedirectToAction("Show", "Courses", new { id = courseId });
+        }
+
+        [HttpGet]
+        [Authorize(Roles = "Student")]
+        public async Task<IActionResult> Index()
+        {
+            var userId = _userManager.GetUserId(User);
+
+            var enrollments = await _db.Enrollments
+                            .Where(e => e.UserId == userId)
+                            .Include(e => e.Course)
+                            .ThenInclude(c => c.Category)
+                            .Include(e => e.Course)
+                            .ThenInclude(c => c.Instructor)
+                            .Include(e => e.Course)
+                            .ThenInclude(c => c.Reviews)
+                            .OrderByDescending(e => e.DateEnrollment)
+                            .ToListAsync();
+
+            var wishlistItems = await _db.WishListItems
+                                .Where(e => e.UserId == userId)
+                                .Include(e => e.Course)
+                                .ThenInclude(c => c.Category)
+                                .Include(e => e.Course)
+                                .ThenInclude(c => c.Instructor)
+                                .Include(e => e.Course)
+                                .ThenInclude(c => c.Reviews)
+                                .OrderByDescending(e => e.Date)
+                                .ToListAsync();
+
+            ViewBag.wishlistItems = wishlistItems;
+
+            return View(enrollments);
         }
     }
 }

@@ -1,0 +1,54 @@
+﻿@model List<Mini_E_Learning.Models.Enrollment>
+
+@{
+    ViewBag.Title = "Cursurile mele";
+}
+
+<h2 class="text-center">Cursurile mele</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-center">Nu esti înscris la niciun curs.</p>
+}
+
+
+@foreach (var e in Model)
+{
+    <div class="card mb-4">
+        <partial name="_CourseInfo" model="e.Course" />
+
+        <div class="p-3">
+            <p>Inscris la: @e.DateEnrollment.ToString("dd.MM.yyyy")</p>
+            <a class="btn btn-success" asp-controller="Courses" asp-action="Show" asp-route-id="@e.CourseId">Vezi cursul</a>
+        </div>
+    </div>
+}
+
+<h2 class="text-center mt-5">Wishlist</h2>
+
+@{
+    var wishList = (List<Mini_E_Learning.Models.WishListItem>)ViewBag.wishlistItems;
+}
+
+@if (!wishList.Any())
+{
+    <p class="text-center">Nu ai niciun curs in wishlist.</p>
+}
+
+@foreach (var item in wishList)
+{
+    <div class="card mb-4">
+        <partial name="_CourseInfo" model="item.Course" />
+
+        <div class="d-flex gap-2 p-3">
+            <a class="btn btn-success" asp-controller="Courses" asp-action="Show" asp-route-id="@item.CourseId">Vezi cursul</a>
+
+            <form method="post" asp-controller="Enrollments" asp-action="New" asp-route-courseId="@item.CourseId">
+                <button class="btn btn-primary" type="submit">Inscrie-te!</button>
+            </form>
+            <form method="post" asp-controller="WishListItems" asp-action="Delete" asp-route-courseId="@item.CourseId">
+                <button class="btn btn-primary" type="submit">Sterge din WishList</button>
+            </form>
+        </div>
+    </div>
+}

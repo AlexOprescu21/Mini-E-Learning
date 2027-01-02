@@ -90,6 +90,7 @@ public class CoursesController : Controller
 
         ViewBag.UserCurent = _userManager.GetUserId(User);
         ViewBag.isEnrolled = await db.Enrollments.AnyAsync(e => e.UserId == currentUserId && e.CourseId == id);
+        ViewBag.inWishList = await db.WishListItems.AnyAsync(w => w.UserId == currentUserId && w.CourseId == id);
 
         return View(cs);
     }
